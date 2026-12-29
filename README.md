@@ -1,3 +1,19 @@
+> ## 🐳 Quizify as a Docker app, no Home Assistant needed
+>
+> This repository is a fork of [mholzi/quizify](https://github.com/mholzi/quizify) that runs the same quiz **as a single Docker container**. The TV opens one page and shows a QR code, players join on their phones, and the game **starts, runs and restarts by itself**. Players vote out categories they don't want on their phones. No admin page, no TV remote.
+>
+> ```bash
+> curl -O https://raw.githubusercontent.com/bjberry80/quizify_docker/main/standalone/docker-compose.yml
+> mkdir data && sudo chown 568:568 data && docker compose up -d
+> ```
+>
+> Then open `http://<server-ip>:8090/quizify/dashboard` on the TV.
+> **[Full Docker guide and settings →](standalone/README.md)** · Kurzanleitung auf Deutsch im selben Dokument.
+>
+> Everything below is the original Quizify documentation for the **Home Assistant** integration. The questions, game modes and screens it describes are the same in the Docker app; Home Assistant-only parts (sidebar, HACS, TTS, lights, speakers) do not apply.
+
+---
+
 <div align="center">
 
 # Quizify
