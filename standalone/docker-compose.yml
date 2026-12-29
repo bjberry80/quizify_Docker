@@ -1,0 +1,27 @@
+# Quizify standalone (no Home Assistant).
+# Start: docker compose up -d   ·   TV: http://<server-ip>:8090/quizify/dashboard
+services:
+  quizify:
+    image: ghcr.io/bjberry80/quizify_docker:latest
+    # To build from this checkout instead of pulling the image:
+    # build: ..
+    container_name: quizify
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    environment:
+      TZ: Europe/Berlin
+      QUIZIFY_LANGUAGE: ${QUIZIFY_LANGUAGE:-de}
+      QUIZIFY_ADMIN_PIN: ${QUIZIFY_ADMIN_PIN:-}
+      QUIZIFY_ALLOWED_HOSTS: ${QUIZIFY_ALLOWED_HOSTS:-}
+      QUIZIFY_AUTO: ${QUIZIFY_AUTO:-1}
+      QUIZIFY_AUTO_MIN_PLAYERS: ${QUIZIFY_AUTO_MIN_PLAYERS:-2}
+      QUIZIFY_AUTO_QUIET: ${QUIZIFY_AUTO_QUIET:-15}
+      QUIZIFY_AUTO_ROUNDS: ${QUIZIFY_AUTO_ROUNDS:-20}
+      QUIZIFY_AUTO_REVEAL: ${QUIZIFY_AUTO_REVEAL:-12}
+      QUIZIFY_AUTO_FINALE: ${QUIZIFY_AUTO_FINALE:-90}
+      QUIZIFY_TIMER: ${QUIZIFY_TIMER:-25}
+      QUIZIFY_EXCLUDE: ${QUIZIFY_EXCLUDE:-}
+      QUIZIFY_SEASONAL: ${QUIZIFY_SEASONAL:-0}
+    volumes:
+      - ./data:/data

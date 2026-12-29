@@ -1,0 +1,12 @@
+.git
+.github
+.claude
+tests
+images
+design
+docs
+cf-workers
+blueprints
+**/__pycache__
+**/*.pyc
+.quizify-data
